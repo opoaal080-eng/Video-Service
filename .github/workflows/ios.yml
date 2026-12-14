@@ -1,0 +1,39 @@
+name: Kadr iOS
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  iphone:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Build native Rust library
+        run: |
+          rustup toolchain install stable --profile minimal --target aarch64-apple-ios
+          cargo +stable build --manifest-path client/Cargo.toml --locked --release --lib --target aarch64-apple-ios
+          cp client/target/aarch64-apple-ios/release/libkadr.a ios/
+      - name: Build for iPhone
+        run: |
+          plutil -lint ios/Info.plist
+          xcodebuild -project ios/Kadr.xcodeproj -target Kadr -configuration Release -sdk iphoneos \
+            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CONFIGURATION_BUILD_DIR="$PWD/out" build
+      - name: Package unsigned IPA
+        run: |
+          mkdir Payload
+          cp -R out/Kadr.app Payload/
+          test -x Payload/Kadr.app/Kadr
+          lipo -verify_arch arm64 Payload/Kadr.app/Kadr
+          zip -qr Kadr-unsigned.ipa Payload
+          unzip -t Kadr-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kadr-unsigned
+          path: Kadr-unsigned.ipa
+          if-no-files-found: error

@@ -1,0 +1,14 @@
+.tools/
+data/
+server.txt
+**/target/
+*.a
+*.ipa
+*.app/
+bin/
+desktop/
+media/
+xcuserdata/
+.DS_Store
+out/
+Payload/
