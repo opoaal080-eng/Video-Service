@@ -4,5 +4,6 @@ PRODUCT_NAME = Kadr
 SUPPORTED_PLATFORMS = iphoneos
 TARGETED_DEVICE_FAMILY = 1
 INFOPLIST_FILE = Info.plist
+LIBRARY_SEARCH_PATHS = $(inherited) "$(SRCROOT)"
 ENABLE_BITCODE = NO
 OTHER_LDFLAGS = $(inherited) -framework AVFoundation -framework AVKit -framework CoreMedia -framework UIKit -framework CoreFoundation -framework Foundation -framework CoreGraphics -framework ImageIO -framework Metal -framework MetalKit -framework QuartzCore -framework OpenGLES -framework GLKit -framework Security -framework SystemConfiguration -liconv -lc++
