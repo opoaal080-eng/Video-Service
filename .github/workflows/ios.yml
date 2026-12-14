@@ -29,7 +29,7 @@ jobs:
           mkdir Payload
           cp -R out/Kadr.app Payload/
           test -x Payload/Kadr.app/Kadr
-          lipo -verify_arch arm64 Payload/Kadr.app/Kadr
+          lipo Payload/Kadr.app/Kadr -verify_arch arm64
           zip -qr Kadr-unsigned.ipa Payload
           unzip -t Kadr-unsigned.ipa
       - uses: actions/upload-artifact@v4
